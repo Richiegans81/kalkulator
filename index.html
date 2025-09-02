@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kalkulator Sederhana</title>
+  </head>
+  <body>
+    <h2>Kalkulator Sederhana</h2>
+    <input type="text" id="num1" placeholder="Angka pertama" />
+    <input type="text" id="num2" placeholder="Angka kedua" />
+    <br />
+
+    <button onclick="hitung('+')">+</button>
+    <button onclick="hitung('-')">-</button>
+    <button onclick="hitung('*')">*</button>
+    <button onclick="hitung('/')">/</button>
+
+    <div id="result"></div>
+
+    <script>
+      function hitung(operator) {
+        const num1 = document.getElementById("num1").value;
+        const num2 = document.getElementById("num2").value;
+        const resultDiv = document.getElementById("result");
+
+        // validasi input angka
+        if (
+          isNaN(num1) ||
+          isNaN(num2) ||
+          num1.trim() === "" ||
+          num2.trim() === ""
+        ) {
+          resultDiv.innerHTML =
+            "<span class='error'>Harap masukkan angka yang valid!</span>";
+          return;
+        }
+
+        const a = parseFloat(num1);
+        const b = parseFloat(num2);
+        let hasil;
+
+        switch (operator) {
+          case "+":
+            hasil = a + b;
+            break;
+          case "-":
+            hasil = a - b;
+            break;
+          case "*":
+            hasil = a * b;
+            break;
+          case "/":
+            if (b === 0) {
+              resultDiv.innerHTML =
+                "<span class='error'>Error: Pembagian dengan nol tidak diperbolehkan!</span>";
+              return;
+            }
+            hasil = a / b;
+            break;
+        }
+
+        resultDiv.innerHTML = "Hasil: " + hasil;
+      }
+    </script>
+  </body>
+</html>
